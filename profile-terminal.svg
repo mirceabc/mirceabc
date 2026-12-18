@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1170" viewBox="0 0 1000 1170" role="img" aria-labelledby="profile-title profile-desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1018" viewBox="0 0 1000 1018" role="img" aria-labelledby="profile-title profile-desc">
 <title id="profile-title">Mircea Blaga — developer profile</title>
-<desc id="profile-desc">Mircea Blaga: software developer at Ropardo, web and graphics technology stack, learning goals, side projects and GitHub activity.</desc>
+<desc id="profile-desc">Mircea Blaga: software developer at Ropardo, web and graphics technology stack, learning goals and GitHub activity.</desc>
 <defs>
   <linearGradient id="frame" x1="0" x2="1" y1="0" y2="1">
     <stop stop-color="#7145b8"/><stop offset="1" stop-color="#292034"/>
@@ -9,7 +9,7 @@
     <stop stop-color="#3b166a" stop-opacity=".48"/><stop offset="1" stop-color="#0b0910" stop-opacity="0"/>
   </radialGradient>
 </defs>
-<rect x="1" y="1" width="998" height="1168" rx="14" fill="#0b0910" stroke="url(#frame)" stroke-width="2"/>
+<rect x="1" y="1" width="998" height="1016" rx="14" fill="#0b0910" stroke="url(#frame)" stroke-width="2"/>
 <path d="M15 1H985Q999 1 999 15V44H1V15Q1 1 15 1Z" fill="#15111d"/>
 <path d="M1 44H999" stroke="#30223d"/>
 <circle cx="23" cy="22" r="5.5" fill="#a78bfa"/><circle cx="42" cy="22" r="5.5" fill="#7253a6"/><circle cx="61" cy="22" r="5.5" fill="#49335f"/>
@@ -54,7 +54,7 @@
   </g>
   <g font-size="17" fill="#e7e0ef">
     <text x="475" y="164">Mircea Blaga</text>
-    <text x="475" y="191">Junior Software Developer</text>
+    <text x="475" y="191">Software Developer</text>
     <text x="475" y="218">Ropardo</text>
     <text x="475" y="245">ULBS / Multimedia Systems</text>
     <text x="475" y="272">Arch Linux / Windows 11</text>
@@ -77,7 +77,7 @@
 <text x="157" y="410" fill="#7c5aa6" font-size="16">~</text>
 <text x="179" y="410" fill="#c4b5fd" font-size="16">❯</text>
 <text x="205" y="410" fill="#e7e0ef" font-size="16">cat about.md</text>
-<text x="35" y="442" fill="#e7e0ef" font-size="16">Junior developer focused on clean architecture, reliable web applications and performance.</text>
+<text x="35" y="442" fill="#e7e0ef" font-size="16">Software developer focused on clean architecture, reliable web applications and performance.</text>
 <text x="35" y="466" fill="#aaa0b7" font-size="16">Outside work, I explore systems programming, graphics APIs and game development.</text>
 <path d="M35 489H965" stroke="#30223d"/>
 <text x="35" y="518" fill="#a78bfa" font-size="16" font-weight="bold">mircea@arch</text>
@@ -127,17 +127,7 @@
 <text x="35" y="770" fill="#aaa0b7" font-size="15">Software architecture &amp; design patterns</text>
 <text x="520" y="746" fill="#ddd6fe" font-size="16" font-weight="bold">Vulkan &amp; DirectX 12</text>
 <text x="520" y="770" fill="#aaa0b7" font-size="15">Real-time rendering and performance</text>
-<path d="M35 794H965" stroke="#30223d"/>
-<text x="35" y="823" fill="#a78bfa" font-size="16" font-weight="bold">mircea@arch</text>
-<text x="157" y="823" fill="#7c5aa6" font-size="16">~</text>
-<text x="179" y="823" fill="#c4b5fd" font-size="16">❯</text>
-<text x="205" y="823" fill="#e7e0ef" font-size="16">ls ~/projects</text>
-<text x="35" y="852" fill="#ddd6fe" font-size="16" font-weight="bold">Garage Management System</text>
-<text x="35" y="873" fill="#aaa0b7" font-size="13">Workshop management app / in development</text>
-<text x="520" y="852" fill="#ddd6fe" font-size="16" font-weight="bold">Chess Game</text>
-<text x="520" y="873" fill="#aaa0b7" font-size="13">Graphics &amp; game architecture / prototype</text>
-<text x="35" y="904" fill="#ddd6fe" font-size="16" font-weight="bold">Legion Utility</text>
-<text x="35" y="925" fill="#aaa0b7" font-size="13">Lightweight laptop utility / concept</text>
+<g transform="translate(0 -152)">
 <path d="M35 946H965" stroke="#30223d"/>
 <text x="35" y="975" fill="#a78bfa" font-size="16" font-weight="bold">mircea@arch</text>
 <text x="157" y="975" fill="#7c5aa6" font-size="16">~</text>
@@ -527,4 +517,4 @@
 <text x="35" y="1154" fill="#a78bfa" font-size="16" font-weight="bold">mircea@arch</text>
 <text x="157" y="1154" fill="#7c5aa6" font-size="16">~</text>
 <text x="179" y="1154" fill="#c4b5fd" font-size="16">❯</text>
-<rect x="205" y="1140" width="9" height="18" rx="1" fill="#a78bfa"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;.48;.5;.98;1" dur="1.4s" repeatCount="indefinite"/></rect></g></svg>
+<rect x="205" y="1140" width="9" height="18" rx="1" fill="#a78bfa"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;.48;.5;.98;1" dur="1.4s" repeatCount="indefinite"/></rect></g></g></svg>
