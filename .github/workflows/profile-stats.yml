@@ -5,8 +5,7 @@ on:
     schedule:
         - cron: "37 5 * * 1,4"
 
-permissions:
-    contents: write
+permissions: {}
 
 concurrency:
     group: profile-stats
@@ -14,16 +13,22 @@ concurrency:
 
 jobs:
     update:
+        if: github.repository == 'mirceabc/mirceabc' && github.ref == 'refs/heads/main'
         runs-on: ubuntu-latest
+        timeout-minutes: 5
+
+        permissions:
+            contents: write
+
         steps:
             - name: Check out profile
-              uses: actions/checkout@v7
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
             - name: Update activity from GitHub
               env:
                   PROFILE_LOGIN: ${{ github.repository_owner }}
-                  PROFILE_TOKEN: ${{ secrets.PROFILE_STATS_TOKEN || github.token }}
+                  PROFILE_TOKEN: ${{ github.token }}
               run: |
-                  python3 - <<'PYTHON'
+                  python3 -I - <<'PYTHON'
                   import os
                   import json
                   import urllib.request
