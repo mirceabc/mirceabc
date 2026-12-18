@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2048 2048" role="img" aria-labelledby="title">
+  <title id="title">Arch Linux — Purple</title>
+  <defs>
+    <linearGradient id="body" x1="140" y1="0" x2="1860" y2="2048" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#a78bfa"/>
+      <stop offset=".58" stop-color="#8b5cf6"/>
+      <stop offset="1" stop-color="#6d28d9"/>
+    </linearGradient>
+    <linearGradient id="highlight" x1="1030" y1="0" x2="690" y2="1250" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8b5cf6"/>
+      <stop offset="1" stop-color="#c4b5fd"/>
+    </linearGradient>
+    <clipPath id="silhouette">
+      <path d="M1024 0 C951 187 872 394 776 587 C846 668 938 749 1034 813 C920 762 827 710 747 648 C511 1092 264 1554 0 2048 C297 1871 547 1757 812 1702 C752 1432 875 1195 1026 1195 C1178 1195 1303 1433 1244 1702 C1512 1758 1758 1870 2048 2048 L1878 1726 C1761 1637 1649 1551 1533 1487 C1632 1516 1725 1554 1805 1595 C1521 1081 1265 531 1024 0 Z"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#silhouette)">
+    <path fill="url(#body)" d="M0 0H2048V2048H0Z"/>
+    <path fill="url(#highlight)" opacity=".8" d="M0 0H2048V1300 C1632 1018 1265 900 939 1003 C740 1066 594 1140 450 1217 L0 1390Z"/>
+    <path fill="#ddd6fe" opacity=".23" d="M1024 0 C1155 444 1324 835 1640 1274 L2048 2048 V0Z"/>
+  </g>
+</svg>
