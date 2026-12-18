@@ -1,31 +1,35 @@
-![Header](./github-header-banner.png)
+<div align="center">
+  <img src="./profile-terminal.svg" alt="Mircea Blaga — software developer profile" width="100%"/>
+</div>
 
-<p align="center">
-  <img src="https://komarev.com/ghpvc/?username=mirceabc&label=Profile%20views&color=0e75b6&style=flat" alt="profile views"/>
-</p>
+### `❯ cat about.md`
 
-<p align="center">
-  <img src="https://img.shields.io/badge/c++-%2300599C.svg?style=for-the-badge&logo=c%2B%2B&logoColor=white"/>
-  <img src="https://img.shields.io/badge/c%23-%23239120.svg?style=for-the-badge&logo=csharp&logoColor=white"/>
-  <img src="https://img.shields.io/badge/php-%23777BB4.svg?style=for-the-badge&logo=php&logoColor=white"/>
-  <img src="https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E"/>
-  <img src="https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white"/>
-  <img src="https://img.shields.io/badge/WordPress-%23117AC9.svg?style=for-the-badge&logo=WordPress&logoColor=white"/>
-  <img src="https://img.shields.io/badge/react-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB"/>
-  <img src="https://img.shields.io/badge/mysql-4479A1.svg?style=for-the-badge&logo=mysql&logoColor=white"/>
-  <img src="https://img.shields.io/badge/CMake-%23008FBA.svg?style=for-the-badge&logo=cmake&logoColor=white"/>
-  <img src="https://img.shields.io/badge/OpenGL-white?logo=OpenGL&style=for-the-badge"/>
-</p>
+I'm a junior software developer based in Romania, interested in building reliable software with clean architecture and a strong focus on performance.
 
-<p align="center">
-  <strong>
-    🚀 Junior web developer focused on building clean, reliable and practical solutions.<br/>
-    Experienced with WordPress, PHP, and front-end technologies, and continuously improving my skills in modern development patterns, architecture, and performance optimization.
-  </strong>
-</p>
+My professional experience is in web development. Beyond the web, I enjoy exploring systems programming, graphics APIs and game development.
 
-<p align="center">
-  <img src="https://nirzak-streak-stats.vercel.app/?user=mirceabc&theme=midnight-purple&hide_border=false" />
-</p>
+### `❯ ls ~/tech-stack`
+
+```text
+tech-stack/
+├── web/         PHP · JavaScript · TypeScript · React · Laravel
+├── database/    MySQL
+├── tools/       Git · Docker · CMake · Linux
+└── graphics/    C++ · OpenGL · Vulkan · DirectX 12
+```
+
+### `❯ cat currently_learning.txt`
+
+- Rust and systems programming
+- Software architecture and design patterns
+- Real-time rendering with Vulkan and DirectX 12
+
+### `❯ ls ~/projects`
+
+- **Garage Management System** — workshop management and vehicle service history.
+- **Chess Game** — exploring graphics programming and game architecture.
+- **Legion Utility** — exploring a lightweight approach to laptop management.
 
 ---
+
+<sub>Building software, learning continuously, and enjoying the process.</sub>
