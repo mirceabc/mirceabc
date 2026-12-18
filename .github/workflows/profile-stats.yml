@@ -1,124 +1,124 @@
 name: Profile statistics
 
 on:
-  workflow_dispatch:
-  schedule:
-    - cron: '37 5 * * 1,4'
+    workflow_dispatch:
+    schedule:
+        - cron: "37 5 * * 1,4"
 
 permissions:
-  contents: write
+    contents: write
 
 concurrency:
-  group: profile-stats
-  cancel-in-progress: false
+    group: profile-stats
+    cancel-in-progress: false
 
 jobs:
-  update:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Check out profile
-        uses: actions/checkout@v4
-      - name: Update activity from GitHub
-        env:
-          PROFILE_LOGIN: ${{ github.repository_owner }}
-          PROFILE_TOKEN: ${{ secrets.PROFILE_STATS_TOKEN || github.token }}
-        run: |
-          python3 - <<'PYTHON'
-          import os
-          import json
-          import urllib.request
-          from datetime import date
-          from pathlib import Path
-          from html import escape
-          from xml.etree import ElementTree
-          
-          QUERY = """
-          query($login: String!) {
-            user(login: $login) {
-              contributionsCollection {
-                contributionCalendar {
-                  totalContributions
-                  weeks { contributionDays { date contributionCount } }
-                }
-              }
-            }
-          }
-          """
-          PALETTE = ("#1c1526", "#4c2678", "#7040b2", "#9763ed", "#c4b5fd")
-          START, END = "<!-- STATS:START -->", "<!-- STATS:END -->"
-          
-          def api_json(url, token=None, payload=None):
-              headers = {"Accept":"application/vnd.github+json","User-Agent":"profile-terminal-stats"}
-              if token:
-                  headers["Authorization"] = "Bearer " + token
-              data = None
-              if payload is not None:
-                  headers["Content-Type"]="application/json"
-                  data = json.dumps(payload).encode()
-              req = urllib.request.Request(url, headers=headers, data=data)
-              with urllib.request.urlopen(req, timeout=30) as response:
-                  return json.load(response)
-          
-          def render(calendar, user):
-              out = []
-              def txt(x,y,value,color="#e7e0ef",size=13,bold=False):
-                  weight = ' font-weight="bold"' if bold else ''
-                  out.append(f'<text x="{x}" y="{y}" fill="{color}" font-size="{size}"{weight}>{escape(str(value))}</text>')
-              txt(35,1005,"CONTRIBUTIONS","#a78bfa",12,True)
-              txt(35,1031,f"{int(calendar['totalContributions']):,}",size=24,bold=True)
-              txt(35,1054,f"Public repos: {int(user.get('public_repos',0))}","#aaa0b7")
-              txt(35,1076,f"Followers: {int(user.get('followers',0))}","#aaa0b7")
-              txt(35,1100,"Visible GitHub activity","#9184a7",11)
-              txt(281,1005,"ACTIVITY / LAST 12 MONTHS","#a78bfa",12,True)
-              # Right-align actual calendar weeks; leave missing dates blank.
-              weeks = calendar["weeks"][-53:]
-              for column, week in enumerate(weeks, start=53-len(weeks)):
-                  for day in week["contributionDays"]:
-                      d = date.fromisoformat(day["date"])
-                      row = (d.weekday()+1)%7
-                      n = int(day["contributionCount"])
-                      level = 0 if n==0 else 1 if n<3 else 2 if n<6 else 3 if n<10 else 4
-                      x, y = 281+column*12.7, 1016+row*12
-                      out.append(f'<rect x="{x:.1f}" y="{y}" width="9.5" height="9.5" rx="2" fill="{PALETTE[level]}"><title>{d.isoformat()}: {n} contributions</title></rect>')
-              txt(281,1113,"Less","#9184a7",11)
-              for i, color in enumerate(PALETTE):
-                  out.append(f'<rect x="{323+i*14}" y="1104" width="9" height="9" rx="2" fill="{color}"/>')
-              txt(397,1113,"More","#9184a7",11)
-              txt(528,1113,"Data from GitHub GraphQL","#9184a7",11)
-              return "\n".join(out)
-          
-          def update(path, calendar, user):
-              text = path.read_text()
-              if text.count(START)!=1 or text.count(END)!=1:
-                  raise ValueError("Missing or repeated stats markers.")
-              before, _, rest = text.partition(START)
-              _, _, after = rest.partition(END)
-              updated = before+START+"\n"+render(calendar,user)+"\n"+END+after
-              ElementTree.fromstring(updated)
-              if updated != text:
-                  path.write_text(updated)
-          
-          def main():
-              login = os.environ["PROFILE_LOGIN"]
-              token = os.environ["PROFILE_TOKEN"]
-              user = api_json(f"https://api.github.com/users/{login}",token)
-              response = api_json("https://api.github.com/graphql",token,{"query":QUERY,"variables":{"login":login}})
-              if response.get("errors"):
-                  raise RuntimeError("GraphQL request failed; existing SVG left unchanged: "+str(response["errors"]))
-              calendar = response["data"]["user"]["contributionsCollection"]["contributionCalendar"]
-              update(Path("profile-terminal.svg"),calendar,user)
-          
-          if __name__ == "__main__":
-              main()
-          PYTHON
-      - name: Commit updated profile
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add profile-terminal.svg
-          if git diff --cached --quiet; then
-            echo "Profile already up to date."
-          else
-            git commit -m "Update GitHub profile activity"
-            git push
-          fi
+    update:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Check out profile
+              uses: actions/checkout@v7
+            - name: Update activity from GitHub
+              env:
+                  PROFILE_LOGIN: ${{ github.repository_owner }}
+                  PROFILE_TOKEN: ${{ secrets.PROFILE_STATS_TOKEN || github.token }}
+              run: |
+                  python3 - <<'PYTHON'
+                  import os
+                  import json
+                  import urllib.request
+                  from datetime import date
+                  from pathlib import Path
+                  from html import escape
+                  from xml.etree import ElementTree
+
+                  QUERY = """
+                  query($login: String!) {
+                    user(login: $login) {
+                      contributionsCollection {
+                        contributionCalendar {
+                          totalContributions
+                          weeks { contributionDays { date contributionCount } }
+                        }
+                      }
+                    }
+                  }
+                  """
+                  PALETTE = ("#1c1526", "#4c2678", "#7040b2", "#9763ed", "#c4b5fd")
+                  START, END = "<!-- STATS:START -->", "<!-- STATS:END -->"
+
+                  def api_json(url, token=None, payload=None):
+                      headers = {"Accept":"application/vnd.github+json","User-Agent":"profile-terminal-stats"}
+                      if token:
+                          headers["Authorization"] = "Bearer " + token
+                      data = None
+                      if payload is not None:
+                          headers["Content-Type"]="application/json"
+                          data = json.dumps(payload).encode()
+                      req = urllib.request.Request(url, headers=headers, data=data)
+                      with urllib.request.urlopen(req, timeout=30) as response:
+                          return json.load(response)
+
+                  def render(calendar, user):
+                      out = []
+                      def txt(x,y,value,color="#e7e0ef",size=13,bold=False):
+                          weight = ' font-weight="bold"' if bold else ''
+                          out.append(f'<text x="{x}" y="{y}" fill="{color}" font-size="{size}"{weight}>{escape(str(value))}</text>')
+                      txt(35,1005,"CONTRIBUTIONS","#a78bfa",12,True)
+                      txt(35,1031,f"{int(calendar['totalContributions']):,}",size=24,bold=True)
+                      txt(35,1054,f"Public repos: {int(user.get('public_repos',0))}","#aaa0b7")
+                      txt(35,1076,f"Followers: {int(user.get('followers',0))}","#aaa0b7")
+                      txt(35,1100,"Visible GitHub activity","#9184a7",11)
+                      txt(281,1005,"ACTIVITY / LAST 12 MONTHS","#a78bfa",12,True)
+                      # Right-align actual calendar weeks; leave missing dates blank.
+                      weeks = calendar["weeks"][-53:]
+                      for column, week in enumerate(weeks, start=53-len(weeks)):
+                          for day in week["contributionDays"]:
+                              d = date.fromisoformat(day["date"])
+                              row = (d.weekday()+1)%7
+                              n = int(day["contributionCount"])
+                              level = 0 if n==0 else 1 if n<3 else 2 if n<6 else 3 if n<10 else 4
+                              x, y = 281+column*12.7, 1016+row*12
+                              out.append(f'<rect x="{x:.1f}" y="{y}" width="9.5" height="9.5" rx="2" fill="{PALETTE[level]}"><title>{d.isoformat()}: {n} contributions</title></rect>')
+                      txt(281,1113,"Less","#9184a7",11)
+                      for i, color in enumerate(PALETTE):
+                          out.append(f'<rect x="{323+i*14}" y="1104" width="9" height="9" rx="2" fill="{color}"/>')
+                      txt(397,1113,"More","#9184a7",11)
+                      txt(528,1113,"Data from GitHub GraphQL","#9184a7",11)
+                      return "\n".join(out)
+
+                  def update(path, calendar, user):
+                      text = path.read_text()
+                      if text.count(START)!=1 or text.count(END)!=1:
+                          raise ValueError("Missing or repeated stats markers.")
+                      before, _, rest = text.partition(START)
+                      _, _, after = rest.partition(END)
+                      updated = before+START+"\n"+render(calendar,user)+"\n"+END+after
+                      ElementTree.fromstring(updated)
+                      if updated != text:
+                          path.write_text(updated)
+
+                  def main():
+                      login = os.environ["PROFILE_LOGIN"]
+                      token = os.environ["PROFILE_TOKEN"]
+                      user = api_json(f"https://api.github.com/users/{login}",token)
+                      response = api_json("https://api.github.com/graphql",token,{"query":QUERY,"variables":{"login":login}})
+                      if response.get("errors"):
+                          raise RuntimeError("GraphQL request failed; existing SVG left unchanged: "+str(response["errors"]))
+                      calendar = response["data"]["user"]["contributionsCollection"]["contributionCalendar"]
+                      update(Path("profile-terminal.svg"),calendar,user)
+
+                  if __name__ == "__main__":
+                      main()
+                  PYTHON
+            - name: Commit updated profile
+              run: |
+                  git config user.name "github-actions[bot]"
+                  git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+                  git add profile-terminal.svg
+                  if git diff --cached --quiet; then
+                    echo "Profile already up to date."
+                  else
+                    git commit -m "Update GitHub profile activity"
+                    git push
+                  fi
