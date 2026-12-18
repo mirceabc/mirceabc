@@ -1,35 +1,20 @@
 <div align="center">
-  <img src="./profile-terminal.svg" alt="Mircea Blaga — software developer profile" width="100%"/>
+  <img src="./profile-terminal.svg" width="100%" alt="Mircea Blaga — junior software developer at Ropardo, ULBS student. Web development: PHP, JavaScript, TypeScript, React, Laravel, WordPress, MySQL. Graphics: C++, OpenGL, Vulkan, DirectX 12. Tools: Git, Docker, CMake, Linux. Learning Rust, architecture, and real-time rendering. Side projects: garage management app, chess game prototype and Legion utility concept. GitHub contribution activity." />
+  <a href="https://github.com/mirceabc?tab=repositories">View my repositories</a>
 </div>
 
-### `❯ cat about.md`
+<details>
+<summary>Text version</summary>
 
-I'm a junior software developer based in Romania, interested in building reliable software with clean architecture and a strong focus on performance.
+**Mircea Blaga** · Junior Software Developer at Ropardo · ULBS
 
-My professional experience is in web development. Beyond the web, I enjoy exploring systems programming, graphics APIs and game development.
+I build reliable web software and explore systems programming, graphics APIs and game development.
 
-### `❯ ls ~/tech-stack`
+- **Web:** PHP, JavaScript, TypeScript, React
+- **Backend:** Laravel, WordPress, MySQL
+- **Graphics:** C++, OpenGL, Vulkan, DirectX 12
+- **Tools:** Git, Docker, CMake, Linux
+- **Learning:** Rust, software architecture, real-time rendering
+- **Projects:** garage management system, chess game prototype, Legion utility concept
 
-```text
-tech-stack/
-├── web/         PHP · JavaScript · TypeScript · React · Laravel
-├── database/    MySQL
-├── tools/       Git · Docker · CMake · Linux
-└── graphics/    C++ · OpenGL · Vulkan · DirectX 12
-```
-
-### `❯ cat currently_learning.txt`
-
-- Rust and systems programming
-- Software architecture and design patterns
-- Real-time rendering with Vulkan and DirectX 12
-
-### `❯ ls ~/projects`
-
-- **Garage Management System** — workshop management and vehicle service history.
-- **Chess Game** — exploring graphics programming and game architecture.
-- **Legion Utility** — exploring a lightweight approach to laptop management.
-
----
-
-<sub>Building software, learning continuously, and enjoying the process.</sub>
+</details>
